@@ -1,5 +1,5 @@
 class Song::EventService
-  attr_reader :user
+  attr_reader :user, :song, :percent, :event_name
 
   def initialize(ahoy:, user:)
     raise ArgumentError, "Ahoy object must be provided" if ahoy.blank?
@@ -10,43 +10,52 @@ class Song::EventService
 
   def track_progress(song:, percent:0)
     raise ArgumentError, "Song must be provided" if song.blank?
+    @song    = song
+    @percent = percent
+    @event_name = case percent
+                  when 0, nil
+                    "song_started"
+                  when 25, 50, 75, 100
+                    "song_progress_#{percent}"
+                  end
+    return unless @event_name # Ignore other percentages
 
-    case percent.to_i
-    when 0
-      name = "song_started"
-    when 25, 50, 75, 100
-      name = "song_progress_#{percent}"
-    else
-      return # Ignore other percentages
-    end
+    log_error("duplicate event debounced") && return if recent_duplicate?    
+    log_error("event out of order")        && return if out_of_order?
 
-    return if recent_duplicate?(name:, song:, percent:)
-    return if not_monotonic?(song:, percent:)
-
-    @ahoy.track name, { song_id: song.id, user_id: user.id }
+    @ahoy.track event_name, attributes
   end
 
   private
 
-  def recent_duplicate?(name:, song:, percent:)
-    puts "********** Checking for recent duplicate: #{name} - #{song.id}"
-    debounce_limit = Time.current - (song.duration * percent.to_f / 100).seconds
-
-    # puts "debounce_limit: #{debounce_limit} Now: #{Time.current}"
-    
-    Ahoy::Event.where(user:, name:, song:)
-              #  .where("time >= ?", debounce_limit)
-               .exists?
+  def attributes
+    { song_id: song.id, user_id: user.id }
   end
 
-  def not_monotonic?(song:, percent:)
-    last_progress = Ahoy::Event.where(user:, song:)
-                               .where("name LIKE ?", "song_progress_%")
-                               .order(time: :desc)
-                               .limit(1)
-                               .pluck(:name) # Gets only the event name
+  def recent_duplicate?
+    remaining_time = song.duration * (100 - percent.to_f) / 100
+    debounce_limit = Time.current - remaining_time.seconds # this might be too wide?
+    Ahoy::Event.where(user:, song:, name: event_name)
+               .where("time >= ?", debounce_limit)
+               .exists?.tap do |result|
+        Rails.logger.error { "Checking for recent duplicate event: #{result}" }
+    end
 
-    last_percent = last_progress.first&.match(/\d+$/)&.to_s.to_i
-    last_percent && percent.to_i < last_percent
   end
+
+  def out_of_order?
+    if prior_event = Ahoy::Event.where(user:, song:)
+                                .where("name LIKE ?", "song_progress_%")
+                                .order(time: :desc)
+                                .pick(:name)
+      if prior_percent = prior_event.match(/\d+$/)[0].to_i
+        return percent < prior_percent
+      end
+    end
+  end
+
+  def log_error msg
+    Rails.logger.error { "#{msg}: #{attributes.merge(event_name:)}" }
+  end
+
 end

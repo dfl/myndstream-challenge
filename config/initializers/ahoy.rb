@@ -5,9 +5,23 @@ Ahoy.api = true # allow javascript tracking
 # see https://github.com/ankane/ahoy#geocoding
 Ahoy.geocode = false
 
+module Ahoy
+  FK_PROPERTIES = [:user_id, :song_id]
 
-class Ahoy::Store < Ahoy::DatabaseStore
+  class Store < DatabaseStore
+    module PrependForeignKeyProperties
+      def slice_data(model, data)
+        # pull out foreign key properties into their own columns
+        FK_PROPERTIES.each { |key| data[key] ||= data[:properties]&.delete(key) }
+        super
+      end
+    end
+
+    # inject the module
+    prepend PrependForeignKeyProperties
+  end
 end
+
 
 # TODO - use Kafka for event tracking instead of database
 
