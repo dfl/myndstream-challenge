@@ -7,8 +7,15 @@ export default class extends Controller {
   connect() {
     this.sound = new Howl({
       src: [this.element.dataset.src],
-      html5: true
+      html5: true,
+      // xhr: {
+      //   headers: {
+      //     Authorization: 'Bearer:' + token,
+      //   },
+      //   withCredentials: true,
+      // }
     });
+
 
     this.sound.on("load", () => {
       console.log("Audio loaded:", this.sound._state); // Should log "loaded"

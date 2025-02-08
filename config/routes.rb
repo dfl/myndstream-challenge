@@ -7,9 +7,7 @@ Rails.application.routes.draw do
 
   root to: "songs#index"
 
-  resources :songs, only: [:index] do
-    get :audio_file, on: :member
-  end
+  resources :songs, only: %i[ index show ]
 
   namespace :api do
     resources :song_events, only: [] do
