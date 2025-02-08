@@ -1,0 +1,14 @@
+<h2>Songs</h2>
+
+<% if @songs.any? %>
+<ul>
+  <% @songs.each do |song| %>
+    <li>
+      <%= render Components::Song.new(song) %>
+      # Plays: <%= song.listening_events.where(name: "song_started").count %>
+    </li>
+  <% end %>
+</ul>
+<% else %>
+  <p>No songs yet. (Run `rake db:seed`)</p>
+<% end %>

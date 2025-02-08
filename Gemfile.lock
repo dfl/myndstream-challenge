@@ -113,6 +113,8 @@ GEM
     erubi (1.13.1)
     et-orbi (1.2.11)
       tzinfo
+    fixture_record (1.0)
+      rails (>= 6)
     fugit (1.11.1)
       et-orbi (~> 1, >= 1.2.11)
       raabro (~> 1.4)
@@ -200,6 +202,10 @@ GEM
     parser (3.3.7.1)
       ast (~> 2.4.1)
       racc
+    phlex (2.0.0.rc1)
+    phlex-rails (2.0.0.rc1)
+      phlex (= 2.0.0.rc1)
+      railties (>= 6.1, < 9)
     pp (0.6.2)
       prettyprint
     pretty-diffs (1.0.2)
@@ -386,12 +392,14 @@ DEPENDENCIES
   brakeman
   css-zero
   debug
+  fixture_record
   importmap-rails
   jbuilder
   kamal
   minitest
   minitest-reporters
   mocha
+  phlex-rails (= 2.0.0.rc1)
   pretty-diffs
   propshaft
   puma (>= 5.0)
