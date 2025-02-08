@@ -12,9 +12,6 @@ class Song < ApplicationRecord
   def metadata = IndifferentStruct.new(self[:metadata] || {}) # convenience wrapper
   delegate_missing_to :metadata
 
-
-  delegate :track_progress, to: Song::ListeningEventService
-
   private
 
   def fetch_metadata

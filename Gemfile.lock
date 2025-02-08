@@ -162,6 +162,8 @@ GEM
       builder
       minitest (>= 5.0)
       ruby-progressbar
+    mocha (2.7.1)
+      ruby2_keywords (>= 0.0.5)
     msgpack (1.8.0)
     mutex_m (0.3.0)
     net-imap (0.5.5)
@@ -289,6 +291,7 @@ GEM
       rubocop-performance
       rubocop-rails
     ruby-progressbar (1.13.0)
+    ruby2_keywords (0.0.5)
     safely_block (0.4.1)
     securerandom (0.4.1)
     shoulda (5.0.0.rc1)
@@ -388,6 +391,7 @@ DEPENDENCIES
   kamal
   minitest
   minitest-reporters
+  mocha
   pretty-diffs
   propshaft
   puma (>= 5.0)

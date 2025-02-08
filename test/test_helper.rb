@@ -2,6 +2,9 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 
+require 'minitest/autorun'
+require 'mocha/minitest'
+
 Minitest::Reporters.use!(
   Minitest::Reporters::DefaultReporter.new(color: true),
   ENV,
@@ -14,7 +17,7 @@ module ActiveSupport
     parallelize(workers: :number_of_processors)
 
     # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
-    # fixtures :all
+    fixtures :all
 
     Shoulda::Matchers.configure do |config|
       config.integrate do |with|

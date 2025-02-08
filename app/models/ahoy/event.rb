@@ -3,8 +3,7 @@ class Ahoy::Event < ApplicationRecord
 
   self.table_name = "ahoy_events"
 
-  belongs_to :user
-  belongs_to :song
-
-  serialize :properties, coder: JSON
+  belongs_to :visit
+  belongs_to :user, optional: true
+  belongs_to :song, optional: true
 end

@@ -12,14 +12,16 @@
 
 ActiveRecord::Schema[8.0].define(version: 2025_02_08_131531) do
   create_table "ahoy_events", force: :cascade do |t|
+    t.integer "visit_id"
     t.integer "user_id"
     t.integer "song_id"
     t.string "name"
-    t.text "properties"
+    t.json "properties"
     t.datetime "time"
     t.index ["name", "time"], name: "index_ahoy_events_on_name_and_time"
     t.index ["song_id"], name: "index_ahoy_events_on_song_id"
     t.index ["user_id"], name: "index_ahoy_events_on_user_id"
+    t.index ["visit_id"], name: "index_ahoy_events_on_visit_id"
   end
 
   create_table "ahoy_visits", force: :cascade do |t|
@@ -61,6 +63,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_08_131531) do
   end
 
   create_table "users", force: :cascade do |t|
+    t.text "email", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
