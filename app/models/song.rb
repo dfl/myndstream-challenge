@@ -1,4 +1,7 @@
 class Song < ApplicationRecord
+  # Associations
+  has_many :listening_events, class_name: "Ahoy::Event"
+
   # Validations
   validates :filepath, presence: true
 

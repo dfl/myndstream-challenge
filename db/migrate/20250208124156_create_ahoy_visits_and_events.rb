@@ -48,8 +48,9 @@ class CreateAhoyVisitsAndEvents < ActiveRecord::Migration[8.0]
     add_index :ahoy_visits, [:visitor_token, :started_at]
 
     create_table :ahoy_events do |t|
-      t.references :visit
+      # t.references :visit
       t.references :user
+      t.references :song
 
       t.string :name
       t.text :properties

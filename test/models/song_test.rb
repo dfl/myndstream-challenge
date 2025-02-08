@@ -2,6 +2,7 @@ require "test_helper"
 
 class SongTest < ActiveSupport::TestCase
   should validate_presence_of(:filepath)
+  should have_many(:listening_events)
 
   context "after create" do
     setup do
