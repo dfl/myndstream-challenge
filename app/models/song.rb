@@ -9,7 +9,11 @@ class Song < ApplicationRecord
   before_save :fetch_metadata, if: :new_record?
 
   # Attributes
-  def metadata = (self[:metadata] || {}).with_indifferent_access # convenience wrapper
+  def metadata = IndifferentStruct.new(self[:metadata] || {}) # convenience wrapper
+  delegate_missing_to :metadata
+
+
+  delegate :track_progress, to: Song::ListeningEventService
 
   private
 
