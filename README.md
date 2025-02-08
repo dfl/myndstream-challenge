@@ -2,9 +2,13 @@
 
 how to run the app:
 
-bundle install
-rake db:create db:migrate db:seed
-bin/dev
+`bundle install`
+`rake db:create db:migrate`
+`bin/dev`
+
+put some mp3s in vendor/songs/
+`rake db:seed`
 
 
-TODO: switch Ahoy::DatabaseStore to Kafka for better production scaling
+# TODO
+- switch Ahoy::DatabaseStore to Kafka for better production scaling
