@@ -7,9 +7,16 @@ Rails.application.routes.draw do
 
   root to: "songs#index"
 
-  resources :songs, only: [:index]
+  resources :songs, only: [:index] do
+    get :audio_file, on: :member
+  end
 
-  # draw :api do
-  # end
-
+  namespace :api do
+    resources :song_events, only: [] do
+      collection do
+        post :track_playback
+      end
+    end
+  end
+  
 end

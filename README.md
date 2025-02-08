@@ -11,4 +11,5 @@ put some mp3s in vendor/songs/
 
 
 # TODO
+- prevent scraping of audio file by using DRM authorization
 - switch Ahoy::DatabaseStore to Kafka for better production scaling

@@ -33,7 +33,8 @@
   }
 
   &:is(:disabled, [aria-disabled]) {
-    opacity: var(--opacity-50); pointer-events: none;
+    opacity: var(--opacity-50);
+    pointer-events: none;
   }
 }
 
@@ -85,7 +86,7 @@
 [aria-busy] .btn--loading:disabled {
   position: relative;
 
-  > * {
+  >* {
     visibility: hidden;
   }
 
@@ -99,4 +100,26 @@
     inline-size: var(--size-5);
     position: absolute;
   }
+}
+
+
+
+button[data-action="click->audio#play"] {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  margin-left: 1em;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[data-action="click->audio#play"]:hover {
+  background-color: #218838;
+}
+
+button[data-action="click->audio#play"]:active {
+  background-color: #1e7e34;
 }
