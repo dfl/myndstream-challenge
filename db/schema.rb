@@ -84,7 +84,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_08_205829) do
   end
 
   create_table "songs", force: :cascade do |t|
-    t.string "filepath"
+    t.string "filename"
     t.json "metadata"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

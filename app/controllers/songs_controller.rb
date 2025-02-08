@@ -8,33 +8,22 @@ class SongsController < ApplicationController
 
   def show
     song = Song.find(params[:id])
-    file_path = song.filepath
+    file_path = song.file_path_on_disk
   
+    head :unauthorized and return unless request.xhr?
+    
     unless File.exist?(file_path)
-      Rails.logger.error { "File not found: #{file_path}" }
+      Rails.logger.error("File not found: #{file_path}")
       return render json: { error: "File not found" }, status: :not_found
     end
   
-    # Open the file for streaming via Rack
-    file = File.open(file_path, "rb")
-  
-    # Use Rack's streaming response
-    response.headers["Content-Type"] = mime_type_from_extension(file_path)
-    response.headers["Content-Disposition"] = "inline"
-    response.headers["Cache-Control"] = "no-cache"
-    response.headers["Transfer-Encoding"] = "chunked"
-  
-    # Close the connection after streaming
-    self.response_body = Enumerator.new do |yielder|
-      begin
-        while chunk = file.read(8192)  # Read in 8KB chunks
-          yielder << chunk
-        end
-      ensure
-        file.close
-      end
-    end
+    send_file file_path,
+              type: mime_type_from_extension(song.filename),
+              disposition: "inline",
+              stream: true,
+              buffer_size: 8192
   end
+  
   
   
   private

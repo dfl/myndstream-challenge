@@ -4,64 +4,75 @@ class Song < ApplicationRecord
   has_many :listening_events, class_name: "Ahoy::Event"
 
   # Validations
+  validates :filename, presence: true, uniqueness: true
   validates :file, presence: true
   validate :validate_audio_format
 
   # Callbacks
-  before_validation :attach_uploaded_file, if: -> { filepath.present? }
-  before_save :extract_metadata, if: :new_record?
-  
+  before_validation :attach_uploaded_file, prepend: true
+
   # Attributes
-  attr_accessor :filepath # Virtual attribute for file uploads
-  def metadata = IndifferentStruct.new(self[:metadata] || {}) # Makes metadata accessible
+  def metadata
+    extract_metadata if self[:metadata].blank? && file_path_on_disk.present?
+    IndifferentStruct.new(self[:metadata] || {}) # metadata also accessible by methods
+  end
   delegate_missing_to :metadata
 
- private
+  # Virtual attribute / helper for file uploads
+  attr_accessor :filepath
+  def filepath=(path)   
+    self.filename = File.basename(path)
+  end
 
-  # Automatically attach and secure file uploads
+  # class method used by seeds and tests
+  def self.import!(filepath)
+    filename = File.basename(filepath)
+    song = Song.find_or_initialize_by(filename:)
+    # Explicitly attach file before save to pass validation
+    song.file.attach(
+      io: File.open(filepath),
+      filename: filename,
+      content_type: 'audio/mpeg'
+    )
+    song.filepath = filepath
+    song.save!
+    Rails.logger.debug{ "✅ Imported #{filepath}" }
+    song
+  rescue => e
+    Rails.logger.debug{ "❌ Failed to import #{filepath}: #{e.message}" }
+    raise e
+  end
+
+  private
+
+  def validate_audio_format
+    return unless file.attached?
+
+    unless file.blob.content_type.start_with?("audio")
+      errors.add(:file, "must be an audio file (MP3, WAV, FLAC, etc.)")
+    end
+  end
+
   def attach_uploaded_file
     return unless filepath.present? && File.exist?(filepath)
+    self.file.attach(io: File.open(filepath), filename: File.basename(filepath))
+  end
 
-    File.open(filepath) do |file|
-      # Enforces filename sanitization to prevent path traversal
-      sanitized_filename = sanitize_filename(File.basename(filepath))
-
-      self.file.attach(io: file, filename: sanitized_filename, content_type: "audio/mpeg")
+  def file_path_on_disk
+    if ActiveStorage::Blob.service.is_a?(ActiveStorage::Service::DiskService)
+      path = ActiveStorage::Blob.service.path_for(file.key)
+      return path if File.exist?(path) # Ensure the file really exists
     end
   end
 
   def extract_metadata
-    return unless file.attached?
-
-    metadata_source = file_path_on_disk || filepath
-    return unless metadata_source && File.exist?(metadata_source)
-
-    tags = WahWah.open(metadata_source)
+    tags = WahWah.open(file_path_on_disk)
     self.metadata = %i[
       title artist album albumartist composer comments track track_total
       genre year disc disc_total lyrics duration bitrate sample_rate
       bit_depth file_size images
     ].index_with { |tag_name| tags.send(tag_name) }
+    save
   end
 
-  # 🎵 Only allow safe filenames (prevents directory traversal attacks)
-  def sanitize_filename(filename)
-    filename.gsub(/[^\w\s.-]/, "_")
-  end
-
-  # 🎵 Validate that uploaded file is an audio format
-  def validate_audio_format
-    return unless file.attached?
-
-    if !file.blob.content_type.start_with?("audio")
-      errors.add(:file, "must be an audio file (MP3, WAV, etc.)")
-    end
-  end
-
-  # 🎵 Securely get file path (Absolute path for ActiveStorage disk storage)
-  def file_path_on_disk
-    if file.attached? && ActiveStorage::Blob.service.is_a?(ActiveStorage::Service::DiskService)
-      ActiveStorage::Blob.service.path_for(file.key)
-    end
-  end
 end

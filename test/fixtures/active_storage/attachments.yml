@@ -1,0 +1,4 @@
+first_file_attachment:
+  name: file
+  record: first (Song)
+  blob: first_file_blob

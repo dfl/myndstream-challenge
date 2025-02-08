@@ -28,6 +28,9 @@ gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
 
+# admin frontend for ActiveJob
+gem "mission_control-jobs"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
@@ -55,6 +58,7 @@ gem "mime-types"
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"
+  # gem "byebug"
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false

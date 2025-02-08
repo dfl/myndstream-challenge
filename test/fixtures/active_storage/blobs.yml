@@ -1,0 +1,1 @@
+first_file_blob: <%= ActiveStorage::FixtureSet.blob filename: "test.mp3" %>
