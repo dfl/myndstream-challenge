@@ -1,4 +1,4 @@
-<%= turbo_stream_from :event %>
+<%= turbo_stream_from "events" %>
 
 <h2>Events</h2>
 <table class="striped sortable">
@@ -12,17 +12,8 @@
       <th>Time</th>
     </tr>
   </thead>
-  <tbody>
-    <% @events.each do |event| %>
-      <tr>
-        <td><%= event.visit_id %></td>
-        <td><%= event.user_id %></td>
-        <td><%= event.song_id %></td>
-        <td><%= event.name %></td>
-        <td><%= event.properties.to_json %></td>
-        <td><%= event.time %></td>
-      </tr>
-    <% end %>
+  <tbody id="events">
+    <%= render partial: "events/event", collection: @events, as: :event %>
   </tbody>
 </table>
 

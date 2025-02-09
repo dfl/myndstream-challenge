@@ -25,6 +25,7 @@ You can also visit /events to view a sortable table of events data.
 
 Tests are written with minitest and [shoulda-context](https://github.com/thoughtbot/shoulda-context), can be run with `rails test`.
 
+I also added an /events table to view the data. It uses turbo to automatically update as new events are created.
 
 ## Things To Do
 ### General:
@@ -34,11 +35,11 @@ Tests are written with minitest and [shoulda-context](https://github.com/thought
     I didn't do this at first because ahoy_events schema had properties  as a text field with serialized json. I modified it to a json field, but for performance it's better to have normalized columns.
   - there is also an `/ahoy/events/` controller that could be used rather than a custom API controller.
 - I used the quick-and-dirty Rails 8 generator for authentication. In hindsight, I think [authentication-zero](https://github.com/lazaronixon/authentication-zero) is superior.
-
 ### For Production Scalability:
 - use JWT for API authentication, allowing for front-end hosting on different server.
 - switch Ahoy::DatabaseStore to Kafka
 - Use Signed Expiring Links with AWS S3 to access music files
+- For security, /events reporting page should not be accessible by regular users, but only admin users. Also it should have pagination because it will be unwieldy as data grows.
 
 ## Music Credits
 
