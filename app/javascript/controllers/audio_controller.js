@@ -98,6 +98,13 @@ export default class extends Controller {
     });
   }
 
+  updatePlaybackProgress(percentage) {
+    const percentRange = document.getElementById("percent");
+    if (percentRange) {
+      percentRange.value = percentage;
+    }
+  }
+
   startTracking() {
     this.progressInterval = setInterval(() => {
       const currentTime = this.sound.seek();
@@ -127,6 +134,7 @@ export default class extends Controller {
       const percentage = Math.floor((currentTime / duration) * 100);
 
       this.updateDuration(Math.round(currentTime));
+      this.updatePlaybackProgress(percentage); // Update the range input
 
       // Track progress milestones
       const milestone = Math.floor(percentage / 25) * 25;

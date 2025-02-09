@@ -10,7 +10,7 @@
     >
       <%= render Components::Song.new(song) %>
       # Plays: <%= song.listening_events.where(name: "song_started").count %> 
-      <button data-action="click->audio#rewind" data-audio-target="rewindButton">⏪</button>
+      <%# <button data-action="click->audio#rewind" data-audio-target="rewindButton">⏪</button> %>
       <button data-action="click->audio#play" data-audio-target="playButton">▶️</button>
     </li>
   <% end %>
@@ -20,7 +20,22 @@
 <% end %>
 
 <link href='https://fonts.googleapis.com/css?family=VT323' rel='stylesheet' type='text/css'>
-<div id="player" class="crt">
-  <span id="song-display"></span>
-  <span id="duration"></span>
+
+<div id="player">
+  <div class="crt">
+    <span id="song-display"></span>
+    <span id="duration"></span>
+  </div>
+
+  <div class="slider-container">
+    <div class="slider-track"></div>
+    <div class="slider-marks">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <input type="range" id="percent" name="percent" min="0" max="100" step="any" />
+  </div>
 </div>
