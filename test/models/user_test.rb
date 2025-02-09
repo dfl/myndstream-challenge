@@ -1,6 +1,7 @@
 require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
-  should have_many(:listening_events)
-  
+  # test "the truth" do
+  #   assert true
+  # end
 end

@@ -1,4 +1,5 @@
 class SongsController < ApplicationController
+
   require 'mime/types'
 
   def index

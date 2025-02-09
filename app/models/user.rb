@@ -1,8 +1,6 @@
 class User < ApplicationRecord
-  # Associations
-  has_many :listening_events, class_name: "Ahoy::Event"
+  has_secure_password
+  has_many :sessions, dependent: :destroy
 
-  # Validations
-  validates :email, presence: true, uniqueness: true
-
+  normalizes :email, with: ->(e) { e.strip.downcase }
 end

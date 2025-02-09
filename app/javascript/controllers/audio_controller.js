@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import { Howl } from "howler";
 
 export default class extends Controller {
-  static targets = ["playButton", "rewindButton", "duration"];
+  static targets = ["playButton", "duration", "songDisplay"];
   static values = {
     playIcon: { type: String, default: "▶️" },
     pauseIcon: { type: String, default: "⏸️" },
@@ -14,6 +14,8 @@ export default class extends Controller {
 
   connect() {
     this.playButtonTarget.textContent = this.playIconValue;
+    this.constructor.durationTarget = document.getElementById('duration');
+    this.constructor.songDisplay = document.getElementById('song-display');
 
     const audioSrc = this.element.dataset.audioSrc;
     this.songId = audioSrc.match(/\/songs\/(\d+)/)[1];
@@ -102,8 +104,6 @@ export default class extends Controller {
       const duration = this.sound.duration();
       const percentage = Math.floor((currentTime / duration) * 100);
       console.debug(`Progress: ${percentage}%`);
-      this.durationTarget.textContent = `${Math.round(currentTime)}s`;
-
       const milestone = Math.floor(percentage / 25) * 25;
       if (milestone !== this.lastTrackedPercentage && percentage >= milestone) {
         this.trackPlayback(milestone);
@@ -114,12 +114,12 @@ export default class extends Controller {
 
   updateDuration(seconds) {
     if (this.constructor.durationTarget) {
-      this.constructor.durationTarget.textContent = `${this.formatDuration(seconds)}`;
+      this.constructor.durationTarget.textContent = this.formatDuration(seconds);
     }
   }
 
   startTracking() {
-    this.constructor.durationTarget = document.getElementById('global-duration');
+    this.constructor.songDisplay.textContent = this.element.dataset.songDisplay;
 
     this.constructor.trackingInterval = setInterval(() => {
       const currentTime = this.sound.seek();

@@ -6,7 +6,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
   context "#new" do
     should "raise error if ahoy is missing" do
       assert_raises ArgumentError, "Ahoy must be provided" do
-        Song::EventService.new(ahoy: nil, user: users(:admin))
+        Song::EventService.new(ahoy: nil, user: users(:one))
       end
     end
     should "raise error if user is missing" do
@@ -18,7 +18,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
 
   context "given a service object" do
     setup do
-      @user = users(:admin)
+      @user = users(:one)
       @service = Song::EventService.new(ahoy: Ahoy::Tracker.new, user: @user)
       # Ahoy::Event.destroy_all # Clear existing events
     end

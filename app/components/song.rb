@@ -1,4 +1,6 @@
 class Components::Song < Components::Base
+  include SongHelper
+
   def initialize(song)
     @song = song
   end
@@ -29,6 +31,6 @@ class Components::Song < Components::Base
   end
 
   def title_with_duration
-    "#{@song.title || "Unknown Title"} - #{@song.artist || "Unknown Artist"} (#{format_duration(@song.duration)})"
+    "#{song_display(@song)} (#{format_duration(@song.duration)})"
   end
 end
