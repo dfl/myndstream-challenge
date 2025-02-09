@@ -1,7 +1,7 @@
 class SongsController < ApplicationController
 
   def index
-    @songs = Song.includes(:listening_events).all
+    @songs = Song.includes(:events).all
   end
 
 

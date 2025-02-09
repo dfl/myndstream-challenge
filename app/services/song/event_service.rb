@@ -29,11 +29,11 @@ class Song::EventService
   private
 
   def attributes
-    { song_id: song.id, percent: }
+    { song_id: song.id, percent:, user_id: user.id }
   end
 
   def recent_duplicate?
-    remaining_time = song.duration * (100 - percent.to_f) / 100
+    # remaining_time = song.duration * (100 - percent.to_f) / 100
     debounce_limit = Time.current - 5.seconds #remaining_time.seconds # this might be too wide?
     Ahoy::Event.where(user:, song:, name: event_name)
                .where("time >= ?", debounce_limit)

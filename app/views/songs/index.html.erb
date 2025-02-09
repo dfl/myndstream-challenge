@@ -9,7 +9,7 @@
         data-song-display="<%= song_display(song) %>"
     >
       <%= render Components::Song.new(song) %>
-      # Plays: <%= song.listening_events.where(name: "song_started").count %> 
+      # Plays: <%= song.events.where(name: "song_started").count %> 
       <%# <button data-action="click->audio#rewind" data-audio-target="rewindButton">⏪</button> %>
       <button data-action="click->audio#play" data-audio-target="playButton">▶️</button>
     </li>

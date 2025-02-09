@@ -1,7 +1,7 @@
 class Song < ApplicationRecord
   # Associations
   has_one_attached :file
-  has_many :listening_events, class_name: "Ahoy::Event"
+  has_many :events, class_name: "Ahoy::Event"
 
   # Validations
   validates :filename, presence: true, uniqueness: true

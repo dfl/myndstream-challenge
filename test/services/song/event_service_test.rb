@@ -19,6 +19,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
   context "given a service object" do
     setup do
       @user = users(:one)
+      Current.stubs(:user).returns(@user)
       @service = Song::EventService.new(ahoy: Ahoy::Tracker.new, user: @user)
       # Ahoy::Event.destroy_all # Clear existing events
     end
@@ -43,7 +44,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
           end
 
           should "default to 0 if percent is missing" do
-            assert_difference ->{ Ahoy::Event.where(name:"song_started").count }, 1 do
+            assert_difference ->{ @song.events.where(name:"song_started").count }, 1 do
               @service.track_progress(song: @song, percent: nil)
             end
           end
@@ -51,26 +52,23 @@ class Song::EventServiceTest < ActiveSupport::TestCase
         end
 
         should "track an event if no duplicate exists" do
-          assert_difference ->{@song.listening_events.count}, 1 do
+          assert_difference ->{ @song.events.where(name:"song_progress_50").count }, 1 do
             @service.track_progress(song: @song, percent: 50)
           end
 
-          event = @song.listening_events.last
+          event = @song.events.last
           assert_equal "song_progress_50", event.name
-          assert_equal @user.id, event.user_id
           assert_equal @song.id, event.song_id
+          # FIXME unclear why event.user_id is nil
+          assert_equal @user.id, event.user_id 
         end
 
         context "with a closely-timed extant event" do
           setup do
-            travel_to Time.current do
-              @service.track_progress(song: @song)
-            end
+            @service.track_progress(song: @song)
           end
-          should "not create a duplicate" do
-            travel 1.seconds
-            # Ahoy::Event.any_instance.expects(:save!).never
-            assert_no_difference ->{@song.listening_events.count} do
+          should "not create a duplicate due to debouncing" do
+            assert_no_difference ->{@song.events.count} do
               @service.track_progress(song: @song)
             end
           end
@@ -80,8 +78,8 @@ class Song::EventServiceTest < ActiveSupport::TestCase
               @service.track_progress(song: @song, percent: 50)
             end
       
-            travel 5.seconds
-            assert_difference ->{@song.listening_events.count}, 1 do
+            travel 6.seconds
+            assert_difference ->{@song.events.count}, 1 do
               @service.track_progress(song: @song, percent: 50)
             end
 

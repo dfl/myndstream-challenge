@@ -4,7 +4,7 @@ class SongTest < ActiveSupport::TestCase
 
   context "associations" do
     should have_one_attached(:file)
-    should have_many(:listening_events)
+    should have_many(:events)
   end
 
   context "validations" do

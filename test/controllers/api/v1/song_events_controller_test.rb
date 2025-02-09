@@ -30,7 +30,7 @@ class Api::V1::SongsEventsControllerTest < ActionDispatch::IntegrationTest
                             params: @params, xhr: true }
       end
       should "record event" do
-        assert_difference ->{@song.listening_events.count}, 1 do
+        assert_difference ->{@song.events.count}, 1 do
           @action.call
         end
         assert_response :success
