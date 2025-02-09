@@ -1,7 +1,5 @@
 class SongsController < ApplicationController
 
-  require 'mime/types'
-
   def index
     @songs = Song.includes(:listening_events).all
   end

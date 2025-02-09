@@ -4,12 +4,8 @@ class Api::V1::SongEventsController < Api::BaseController
     song = Song.find(track_params[:song_id])
     percent = params[:percent].to_i
     if percent.between?(0, 100) # extra validation
-      Song::EventService.track_progress(
-        song:,
-        percent:,
-        user: current_user,
-        controller: self
-      )
+      Song::EventService.new(ahoy:, user: Current.user)
+                        .track_progress(song:,percent:)
       render json: { message: "Listening event recorded" }, status: :ok
     else
       render json: { error: "Invalid percentage value" }, status: :unprocessable_entity
@@ -21,7 +17,7 @@ class Api::V1::SongEventsController < Api::BaseController
   private
 
   def track_params
-    params.require(:event).permit(:song_id, :percentage)
+    params.require(:song_event).permit(:song_id, :percent)
   end
 
 end

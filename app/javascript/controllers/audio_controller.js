@@ -153,7 +153,8 @@ export default class extends Controller {
       headers: {
         'Content-Type': 'application/json',
         // TODO cache the CSRF token
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+        // 'Accept': 'application/json'
       },
       body: JSON.stringify({
         song_event: {
