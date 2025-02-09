@@ -36,3 +36,20 @@ Tests are written with minitest and [shoulda-context](https://github.com/thought
 - use JWT for API authentication, allowing for front-end hosting on different server.
 - switch Ahoy::DatabaseStore to Kafka
 - Use Signed Expiring Links with AWS S3 to access music files
+
+## Music Credits
+
+Song A:
+
+```
+Purple Dream by Ghostrifter bit.ly/ghostrifter-yt
+Creative Commons — Attribution-NoDerivs 3.0 Unported — CC BY-ND 3.0
+```
+
+Song B:
+
+```
+Heart Of The Ocean by Purrple Cat | https://purrplecat.com/
+Creative Commons CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+```
