@@ -24,6 +24,13 @@ class Song < ApplicationRecord
     self.filename = File.basename(path)
   end
 
+  def file_path_on_disk
+    if ActiveStorage::Blob.service.is_a?(ActiveStorage::Service::DiskService)
+      path = ActiveStorage::Blob.service.path_for(file.key)
+      return path if File.exist?(path) # Ensure the file really exists
+    end
+  end
+  
   # class method used by seeds and tests
   def self.import!(filepath)
     filename = File.basename(filepath)
@@ -56,13 +63,6 @@ class Song < ApplicationRecord
   def attach_uploaded_file
     return unless filepath.present? && File.exist?(filepath)
     self.file.attach(io: File.open(filepath), filename: File.basename(filepath))
-  end
-
-  def file_path_on_disk
-    if ActiveStorage::Blob.service.is_a?(ActiveStorage::Service::DiskService)
-      path = ActiveStorage::Blob.service.path_for(file.key)
-      return path if File.exist?(path) # Ensure the file really exists
-    end
   end
 
   def extract_metadata

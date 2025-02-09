@@ -7,11 +7,11 @@ class SongsController < ApplicationController
 
 
   def show
+    # head :unauthorized and return unless request.xhr?
+
     song = Song.find(params[:id])
     file_path = song.file_path_on_disk
-  
-    head :unauthorized and return unless request.xhr?
-    
+      
     unless File.exist?(file_path)
       Rails.logger.error("File not found: #{file_path}")
       return render json: { error: "File not found" }, status: :not_found

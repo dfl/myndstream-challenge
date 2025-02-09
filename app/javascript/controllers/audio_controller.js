@@ -3,46 +3,47 @@ import { Howl } from "howler";
 
 export default class extends Controller {
   static targets = ["playButton"];
+  static values = {
+    playIcon: { type: String, default: "▶️" },
+    pauseIcon: { type: String, default: "⏸️" },
+    rewindIcon: { type: String, default: "⏪" }
+  }
 
   connect() {
+    this.playButtonTarget.textContent = this.playIconValue;
     this.sound = new Howl({
-      src: [this.element.dataset.src],
+      src: [this.element.dataset.audioSrc],
       html5: true,
-      // xhr: {
-      //   headers: {
-      //     Authorization: 'Bearer:' + token,
-      //   },
-      //   withCredentials: true,
-      // }
     });
 
+    this.sound.on("play", () => {
+      this.updateButtonText();
+    });
 
-    this.sound.on("load", () => {
-      console.log("Audio loaded:", this.sound._state); // Should log "loaded"
+    this.sound.on("pause", () => {
+      this.updateButtonText();
     });
 
     this.sound.on("end", () => {
-      this.playButtonTarget.textContent = "Play";
+      this.playButtonTarget.textContent = this.playIconValue;
     });
-
-    console.log("Sound state at connection:", this.sound.state());
   }
 
-
   play() {
-    console.log("Play button clicked");
-    console.log("Current sound:", this.sound);
-    console.log("Is playing?", this.sound.playing());
-
     if (this.sound.playing()) {
       this.sound.pause();
     } else {
       this.sound.play();
     }
-    this.updateButtonText();
+  }
+
+  rewind() {
+    this.sound.seek(0);
   }
 
   updateButtonText() {
-    this.playButtonTarget.textContent = this.sound.playing() ? "Pause" : "Play";
+    requestAnimationFrame(() => {
+      this.playButtonTarget.textContent = this.sound.playing() ? this.pauseIconValue : this.playIconValue;
+    });
   }
 }

@@ -3,4 +3,4 @@ import { application } from "controllers/application"
 import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
 eagerLoadControllersFrom("controllers", application)
 
-window.application = application; // Expose application globally for debugging
+// window.application = application; // Expose application globally for debugging

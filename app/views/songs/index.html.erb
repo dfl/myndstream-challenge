@@ -6,13 +6,12 @@
     <li data-controller="audio" data-audio-src="<%= song_path(song) %>">
       <%= render Components::Song.new(song) %>
       # Plays: <%= song.listening_events.where(name: "song_started").count %> 
-      <button data-action="click->audio#play" data-audio-target="playButton">Play</button>
+      <button data-action="click->audio#rewind" data-audio-target="rewindButton">⏪</button>
+      <button data-action="click->audio#play" data-audio-target="playButton">▶️</button>
     </li>
   <% end %>
 </ul>
 <% else %>
   <p>No songs yet. (Run `rake db:seed`)</p>
 <% end %>
-
-
 
