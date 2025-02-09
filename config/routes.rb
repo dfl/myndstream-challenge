@@ -10,9 +10,11 @@ Rails.application.routes.draw do
   resources :songs, only: %i[ index show ]
 
   namespace :api do
-    resources :song_events, only: [] do
-      collection do
-        post :track_playback
+    namespace :v1 do
+      resources :song_events, only: [] do
+        collection do
+          post :track_playback
+        end
       end
     end
   end

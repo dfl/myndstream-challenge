@@ -24,13 +24,17 @@ class Song < ApplicationRecord
     self.filename = File.basename(path)
   end
 
+  def format
+    File.extname(filename).delete(".")
+  end
+
   def file_path_on_disk
     if ActiveStorage::Blob.service.is_a?(ActiveStorage::Service::DiskService)
       path = ActiveStorage::Blob.service.path_for(file.key)
       return path if File.exist?(path) # Ensure the file really exists
     end
   end
-  
+
   # class method used by seeds and tests
   def self.import!(filepath)
     filename = File.basename(filepath)
