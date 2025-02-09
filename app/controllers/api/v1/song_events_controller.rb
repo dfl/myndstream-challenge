@@ -2,8 +2,9 @@ class Api::V1::SongEventsController < Api::BaseController
 
   def track_playback
     song = Song.find(track_params[:song_id])
-    percent = params[:percent].to_i
+    percent = track_params[:percent].to_i
     if percent.between?(0, 100) # extra validation
+      Rails.logger.debug{ "making a call to Song::EventService" }
       Song::EventService.new(ahoy:, user: Current.user)
                         .track_progress(song:,percent:)
       render json: { message: "Listening event recorded" }, status: :ok

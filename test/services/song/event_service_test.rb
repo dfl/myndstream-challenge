@@ -51,35 +51,39 @@ class Song::EventServiceTest < ActiveSupport::TestCase
         end
 
         should "track an event if no duplicate exists" do
-          assert_difference ->{ Ahoy::Event.count }, 1 do
+          assert_difference ->{@song.listening_events.count}, 1 do
             @service.track_progress(song: @song, percent: 50)
           end
 
-          event = Ahoy::Event.last
+          event = @song.listening_events.last
           assert_equal "song_progress_50", event.name
           assert_equal @user.id, event.user_id
           assert_equal @song.id, event.song_id
         end
 
-        context "with an extant event" do
+        context "with a closely-timed extant event" do
           setup do
-            @service.track_progress(song: @song)
+            travel_to Time.current do
+              @service.track_progress(song: @song)
+            end
           end
           should "not create a duplicate" do
-            Ahoy::Event.any_instance.expects(:save!).never
-            @service.track_progress(song: @song)
+            travel 1.seconds
+            # Ahoy::Event.any_instance.expects(:save!).never
+            assert_no_difference ->{@song.listening_events.count} do
+              @service.track_progress(song: @song)
+            end
           end
 
-          should "allow a new event after the song has ended" do
+          should "allow a new event after debounce period has ended" do
             travel_to Time.current do
               @service.track_progress(song: @song, percent: 50)
             end
       
-            travel 201.seconds # Move beyond song.duration window
-            Ahoy::Event.any_instance.expects(:save!).once  
-            # assert_difference 'Ahoy::Event.count', 1 do
+            travel 5.seconds
+            assert_difference ->{@song.listening_events.count}, 1 do
               @service.track_progress(song: @song, percent: 50)
-            # end
+            end
 
           end
         end

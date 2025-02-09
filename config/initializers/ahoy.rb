@@ -5,6 +5,8 @@ Ahoy.api = true # allow javascript tracking
 # see https://github.com/ankane/ahoy#geocoding
 Ahoy.geocode = false
 
+Ahoy.track_bots = true if Rails.env.test?
+
 module Ahoy
   FK_PROPERTIES = [:user_id, :song_id]
 

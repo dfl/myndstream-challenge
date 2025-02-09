@@ -76,10 +76,9 @@ end
 group :test do
   gem "minitest"
   gem "minitest-reporters"
-  # gem "minitest-rg"
-  gem "pretty-diffs"
-  gem "rails-controller-testing", git: "https://github.com/rails/rails-controller-testing.git" # adds support for assert_template
-  gem "rails-dom-testing" # adds support for css_select assertions
+  gem "minitest-difftastic"
+  # gem "rails-controller-testing", git: "https://github.com/rails/rails-controller-testing.git" # adds support for assert_template
+  # gem "rails-dom-testing" # adds support for css_select assertions
   gem "shoulda", ">= 5.0.0.rc1"
   gem "mocha"
   

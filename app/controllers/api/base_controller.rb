@@ -1,16 +1,13 @@
 class Api::BaseController < ApplicationController #ActionController::API
-  before_action :authenticate_user!
-
   skip_before_action :track_ahoy_visit
   before_action :set_default_format
-  
+  before_action :authenticate_ahoy
+
   protected
 
-  def authenticate_user!
-    unless Current.session      
-      render json: { error: 'Unauthorized' }, status: :unauthorized
-    end
-    ahoy.authenticate(Current.user)
+  # overload Authentication concern inherited from ApplicationController
+  def request_authentication 
+    render json: { error: 'Unauthorized' }, status: :unauthorized
   end
 
   protected
@@ -23,5 +20,10 @@ class Api::BaseController < ApplicationController #ActionController::API
   def ahoy
     @ahoy ||= Ahoy::Tracker.new(controller: self, api: true)
   end
+
+  def authenticate_ahoy
+    ahoy.authenticate(Current.user)
+  end
+
 
 end

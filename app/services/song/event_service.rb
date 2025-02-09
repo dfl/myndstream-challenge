@@ -29,7 +29,7 @@ class Song::EventService
   private
 
   def attributes
-    { song_id: song.id, user_id: user.id }
+    { song_id: song.id, percent: }
   end
 
   def recent_duplicate?
@@ -37,10 +37,7 @@ class Song::EventService
     debounce_limit = Time.current - 5.seconds #remaining_time.seconds # this might be too wide?
     Ahoy::Event.where(user:, song:, name: event_name)
                .where("time >= ?", debounce_limit)
-               .exists?.tap do |result|
-        Rails.logger.error { "Checking for recent duplicate event: #{result}" }
-    end
-
+               .exists?
   end
 
   def out_of_order?
