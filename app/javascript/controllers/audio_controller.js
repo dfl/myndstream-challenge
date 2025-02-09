@@ -8,11 +8,9 @@ export default class extends Controller {
     pauseIcon: { type: String, default: "⏸️" },
     rewindIcon: { type: String, default: "⏪" },
   }
-  static currentlyPlaying = null;
-  static durationTarget = null;
-  static trackingInterval = null;
 
   connect() {
+    this.constructor.csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     this.playButtonTarget.textContent = this.playIconValue;
     this.constructor.durationTarget = document.getElementById('duration');
     this.constructor.songDisplay = document.getElementById('song-display');
@@ -105,20 +103,6 @@ export default class extends Controller {
     }
   }
 
-  startTracking() {
-    this.progressInterval = setInterval(() => {
-      const currentTime = this.sound.seek();
-      const duration = this.sound.duration();
-      const percentage = Math.floor((currentTime / duration) * 100);
-      console.debug(`Progress: ${percentage}%`);
-      const milestone = Math.floor(percentage / 25) * 25;
-      if (milestone !== this.lastTrackedPercentage && percentage >= milestone) {
-        this.trackPlayback(milestone);
-        this.lastTrackedPercentage = milestone;
-      }
-    }, 1000);
-  }
-
   updateDuration(seconds) {
     if (this.constructor.durationTarget) {
       this.constructor.durationTarget.textContent = this.formatDuration(seconds);
@@ -131,7 +115,7 @@ export default class extends Controller {
     this.constructor.trackingInterval = setInterval(() => {
       const currentTime = this.sound.seek();
       const duration = this.sound.duration();
-      const percentage = Math.floor((currentTime / duration) * 100);
+      const percentage = Math.round((currentTime / duration) * 100);
 
       this.updateDuration(Math.round(currentTime));
       this.updatePlaybackProgress(percentage); // Update the range input
@@ -142,7 +126,7 @@ export default class extends Controller {
         this.trackPlayback(milestone);
         this.lastTrackedPercentage = milestone;
       }
-    }, 100);
+    }, 200);
   }
 
   stopTracking(resetDuration = true) {
@@ -160,9 +144,7 @@ export default class extends Controller {
       credentials: 'same-origin',
       headers: {
         'Content-Type': 'application/json',
-        // TODO cache the CSRF token
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
-        // 'Accept': 'application/json'
+        'X-CSRF-Token': this.constructor.csrfToken
       },
       body: JSON.stringify({
         song_event: {
