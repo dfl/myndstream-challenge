@@ -1,4 +1,4 @@
-class Api::V1::SongEventsController < Api::V1::BaseController
+class Api::V1::SongEventsController < Api::BaseController
 
   def track_playback
     song = Song.find(track_params[:song_id])

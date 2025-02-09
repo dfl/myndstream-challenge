@@ -1,4 +1,4 @@
-class Api::V1::BaseController < ActionController::API
+class Api::BaseController < ActionController::API
 
   skip_before_action :track_ahoy_visit
   before_action :authenticate_user!
