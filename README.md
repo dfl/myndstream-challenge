@@ -19,6 +19,9 @@ bundle install
 rake db:create db:migrate db:seed
 bin/dev
 ```
+Open your browser to localhost:3000 and login with admin@example.com / password.
+Click the play button and open the javascript console to view the data getting sent.
+You can also visit /events to view a sortable table of events data.
 
 Tests are written with minitest and [shoulda-context](https://github.com/thoughtbot/shoulda-context), can be run with `rails test`.
 

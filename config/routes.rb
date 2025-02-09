@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   root to: "songs#index"
 
   resources :songs, only: %i[index show]
+  get "/events" => "events#index"
 
   namespace :api do
     namespace :v1 do

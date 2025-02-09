@@ -1,4 +1,6 @@
 class Ahoy::Event < ApplicationRecord
+  broadcasts_refreshes
+
   include Ahoy::QueryMethods
 
   self.table_name = "ahoy_events"

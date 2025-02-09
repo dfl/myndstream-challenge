@@ -9,6 +9,15 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-ul.striped li:nth-child(even) {
+/* ul.striped li:nth-child(even) {
   background-color: var(--color-text-subtle);
+} */
+
+table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+
+table.striped tr:nth-child(even) {
+  background-color: #ccc;
 }
