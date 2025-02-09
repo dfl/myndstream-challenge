@@ -21,7 +21,6 @@ class Song::EventService
     return unless @event_name # Ignore other percentages
 
     log_error("duplicate event debounced") && return if recent_duplicate?
-    log_error("event out of order")        && return if out_of_order?
 
     @ahoy.track event_name, attributes
   end
@@ -38,17 +37,6 @@ class Song::EventService
     Ahoy::Event.where(user:, song:, name: event_name)
                .where("time >= ?", debounce_limit)
                .exists?
-  end
-
-  def out_of_order?
-    if prior_event = Ahoy::Event.where(user:, song:)
-                                .where("name LIKE ?", "song_progress_%")
-                                .order(time: :desc)
-                                .pick(:name)
-      if prior_percent = prior_event.match(/\d+$/)[0].to_i
-        percent < prior_percent
-      end
-    end
   end
 
   def log_error(msg)
