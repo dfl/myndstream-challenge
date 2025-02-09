@@ -8,3 +8,7 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+ul.striped li:nth-child(even) {
+  background-color: var(--color-text-subtle);
+}

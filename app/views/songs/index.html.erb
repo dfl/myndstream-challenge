@@ -1,7 +1,8 @@
 <h2>Playlist (All Songs)</h2>
 
 <% if @songs.any? %>
-<ul data-controller="playlist">
+<ul data-controller="playlist" class="striped">
+  <button data-playlist-target="playButton">▶️</button>
   <% @songs.each do |song| %>
     <li data-controller="_audio"
         data-audio-src="<%= song_path(song) %>"
@@ -9,7 +10,6 @@
         data-song-display="<%= song_display(song) %>"
     >
       <%= render Components::Song.new(song) %>
-      <%# <button data-action="click->audio#play" data-audio-target="playButton">▶️</button> %>
     </li>
   <% end %>
 </ul>
