@@ -34,7 +34,7 @@ class Song::EventService
 
   def recent_duplicate?
     remaining_time = song.duration * (100 - percent.to_f) / 100
-    debounce_limit = Time.current - remaining_time.seconds # this might be too wide?
+    debounce_limit = Time.current - 5.seconds #remaining_time.seconds # this might be too wide?
     Ahoy::Event.where(user:, song:, name: event_name)
                .where("time >= ?", debounce_limit)
                .exists?.tap do |result|
