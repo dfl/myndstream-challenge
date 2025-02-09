@@ -1,4 +1,6 @@
 class Song < ApplicationRecord
+  broadcasts_refreshes
+  
   # Associations
   has_one_attached :file
   has_many :events, class_name: "Ahoy::Event"

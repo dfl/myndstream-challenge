@@ -1,17 +1,15 @@
-<h2>Songs</h2>
+<h2>Playlist (All Songs)</h2>
 
 <% if @songs.any? %>
-<ul>
+<ul data-controller="playlist">
   <% @songs.each do |song| %>
-    <li data-controller="audio"
+    <li data-controller="_audio"
         data-audio-src="<%= song_path(song) %>"
         data-audio-format="<%= song.format %>"
         data-song-display="<%= song_display(song) %>"
     >
       <%= render Components::Song.new(song) %>
-      # Plays: <%= song.events.where(name: "song_started").count %> 
-      <%# <button data-action="click->audio#rewind" data-audio-target="rewindButton">⏪</button> %>
-      <button data-action="click->audio#play" data-audio-target="playButton">▶️</button>
+      <%# <button data-action="click->audio#play" data-audio-target="playButton">▶️</button> %>
     </li>
   <% end %>
 </ul>
