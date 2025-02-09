@@ -1,6 +1,6 @@
 class Song < ApplicationRecord
   broadcasts_refreshes
-  
+
   # Associations
   has_one_attached :file
   has_many :events, class_name: "Ahoy::Event"
@@ -22,7 +22,7 @@ class Song < ApplicationRecord
 
   # Virtual attribute / helper for file uploads
   attr_accessor :filepath
-  def filepath=(path)   
+  def filepath=(path)
     self.filename = File.basename(path)
   end
 
@@ -33,7 +33,7 @@ class Song < ApplicationRecord
   def file_path_on_disk
     if ActiveStorage::Blob.service.is_a?(ActiveStorage::Service::DiskService)
       path = ActiveStorage::Blob.service.path_for(file.key)
-      return path if File.exist?(path) # Ensure the file really exists
+      path if File.exist?(path) # Ensure the file really exists
     end
   end
 
@@ -45,7 +45,7 @@ class Song < ApplicationRecord
     song.file.attach(
       io: File.open(filepath),
       filename: filename,
-      content_type: 'audio/mpeg'
+      content_type: "audio/mpeg"
     )
     song.filepath = filepath
     song.save!
@@ -77,8 +77,7 @@ class Song < ApplicationRecord
       title artist album albumartist composer comments track track_total
       genre year disc disc_total lyrics duration bitrate sample_rate
       bit_depth file_size images
-    ].index_with { |tag_name| tags.send(tag_name) }
+    ].index_with{|tag_name| tags.send(tag_name) }
     save
   end
-
 end

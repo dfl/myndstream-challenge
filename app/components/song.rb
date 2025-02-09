@@ -6,14 +6,14 @@ class Components::Song < Components::Base
   end
 
   def view_template(&)
-    div(class: "song") do 
-      title do 
+    div(class: "song") do
+      title do
         title_with_duration
       end
     end
   end
 
-  def title(&) 
+  def title(&)
     div(class: "song-title", &)
   end
 
@@ -22,7 +22,7 @@ class Components::Song < Components::Base
   def format_duration(seconds)
     hours, remainder = (seconds || 0).divmod(3600)
     minutes, seconds = remainder.divmod(60)
-    
+
     if hours > 0
       Kernel.format("%02d:%02d:%02d", hours, minutes, seconds)
     else

@@ -81,7 +81,7 @@ group :test do
   # gem "rails-dom-testing" # adds support for css_select assertions
   gem "shoulda", ">= 5.0.0.rc1"
   gem "mocha"
-  
+
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   # gem "capybara"
   # gem "selenium-webdriver"

@@ -8,13 +8,13 @@ Ahoy.geocode = false
 Ahoy.track_bots = true if Rails.env.test?
 
 module Ahoy
-  FK_PROPERTIES = [:user_id, :song_id]
+  FK_PROPERTIES = [ :user_id, :song_id ]
 
   class Store < DatabaseStore
     module PrependForeignKeyProperties
       def slice_data(model, data)
         # pull out foreign key properties into their own columns
-        FK_PROPERTIES.each { |key| data[key] ||= data[:properties]&.delete(key) }
+        FK_PROPERTIES.each{|key| data[key] ||= data[:properties]&.delete(key) }
         super
       end
     end

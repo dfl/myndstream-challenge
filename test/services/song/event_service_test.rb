@@ -1,4 +1,4 @@
-require 'test_helper'
+require "test_helper"
 
 class Song::EventServiceTest < ActiveSupport::TestCase
   include ActiveSupport::Testing::TimeHelpers
@@ -44,7 +44,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
           end
 
           should "default to 0 if percent is missing" do
-            assert_difference ->{ @song.events.where(name:"song_started").count }, 1 do
+            assert_difference ->{ @song.events.where(name: "song_started").count }, 1 do
               @service.track_progress(song: @song, percent: nil)
             end
           end
@@ -52,7 +52,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
         end
 
         should "track an event if no duplicate exists" do
-          assert_difference ->{ @song.events.where(name:"song_progress_50").count }, 1 do
+          assert_difference ->{ @song.events.where(name: "song_progress_50").count }, 1 do
             @service.track_progress(song: @song, percent: 50)
           end
 
@@ -60,7 +60,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
           assert_equal "song_progress_50", event.name
           assert_equal @song.id, event.song_id
           # FIXME unclear why event.user_id is nil
-          assert_equal @user.id, event.user_id 
+          assert_equal @user.id, event.user_id
         end
 
         context "with a closely-timed extant event" do
@@ -68,7 +68,7 @@ class Song::EventServiceTest < ActiveSupport::TestCase
             @service.track_progress(song: @song)
           end
           should "not create a duplicate due to debouncing" do
-            assert_no_difference ->{@song.events.count} do
+            assert_no_difference ->{ @song.events.count } do
               @service.track_progress(song: @song)
             end
           end
@@ -77,9 +77,9 @@ class Song::EventServiceTest < ActiveSupport::TestCase
             travel_to Time.current do
               @service.track_progress(song: @song, percent: 50)
             end
-      
+
             travel 6.seconds
-            assert_difference ->{@song.events.count}, 1 do
+            assert_difference ->{ @song.events.count }, 1 do
               @service.track_progress(song: @song, percent: 50)
             end
 
@@ -88,5 +88,4 @@ class Song::EventServiceTest < ActiveSupport::TestCase
       end
     end
   end
-
 end

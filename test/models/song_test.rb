@@ -1,7 +1,6 @@
 require "test_helper"
 
 class SongTest < ActiveSupport::TestCase
-
   context "associations" do
     should have_one_attached(:file)
     should have_many(:events)
@@ -16,7 +15,7 @@ class SongTest < ActiveSupport::TestCase
       }
     end
   end
-  
+
   context "create" do
     setup do
       filepath = File.expand_path("../fixtures/files/test2.mp3", __dir__)
@@ -38,5 +37,4 @@ class SongTest < ActiveSupport::TestCase
       assert_equal 42, @song.duration.round # as delegated method
     end
   end
-
 end

@@ -9,7 +9,7 @@ Rails.application.routes.draw do
 
   root to: "songs#index"
 
-  resources :songs, only: %i[ index show ]
+  resources :songs, only: %i[index show]
 
   namespace :api do
     namespace :v1 do
@@ -20,5 +20,4 @@ Rails.application.routes.draw do
       end
     end
   end
-  
 end

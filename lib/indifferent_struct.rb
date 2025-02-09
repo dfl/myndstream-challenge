@@ -1,5 +1,5 @@
-require 'delegate'
-require 'active_support/hash_with_indifferent_access'
+require "delegate"
+require "active_support/hash_with_indifferent_access"
 
 class IndifferentStruct < SimpleDelegator
   def initialize(hash = {})
