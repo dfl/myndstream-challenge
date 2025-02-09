@@ -21,6 +21,7 @@
   color: var(--color-text-muted);
 }
 
+/* https://medium.com/@dovid11564/using-css-animations-to-mimic-the-look-of-a-crt-monitor-3919de3318e2 */
 .crt {
   /* scanlines */
   background: linear-gradient(to top, #000000, #000000, #333333, #333333);
